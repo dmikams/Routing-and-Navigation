@@ -1,0 +1,8 @@
+ .proficiencies__content { grid-column: 4 / 13; min-width: 0; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 14px 12px; border-bottom: 1px solid var(--navy-soft); text-align: left; }
+th { color: var(--navy); font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.level { display: inline-block; padding: 5px 12px; border-radius: 999px; background: var(--navy); color: #fff; font-size: 0.8rem; }
+.copyright { margin: 72px var(--gutter) 0; padding-top: 24px; border-top: 1px solid var(--navy-soft); color: var(--navy-soft); font-size: .85rem; text-align: center; }
+@media (max-width: 900px) { .proficiencies__content { grid-column: 1 / -1; } }
+@media (max-width: 640px) { th, td { padding: 12px 6px; } .copyright { margin-top: 48px; } }

@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg-page: #e8eaf0;
+  --panel: #aeb4c0;
+  --panel-soft: #c3c8d2;
+  --panel-deep: #9aa1ae;
+
+  --navy: #0a1330;
+  --navy-soft: #26335a;
+  --blue: #1d4ed8;
+  --blue-dark: #1e3a8a;
+
+  --font-display: 'Instrument Serif', 'Times New Roman', serif;
+  --font-body: 'Poppins', sans-serif;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-page);
+  color: var(--navy);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--navy);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Shared section layout for child components and the root. */
+.section {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: 24px;
+  align-items: start;
+  padding: clamp(56px, 8vw, 112px) var(--gutter) 0;
+  counter-increment: section;
+}
+
+
+/* COMPACT GLOBAL LAYOUT */
+
+.section {
+  column-gap: 28px;
+  row-gap: 16px;
+  padding: clamp(30px, 4vw, 52px) var(--gutter) 0;
+}
+
+.section__title {
+  font-size: clamp(1.8rem, 2.8vw, 2.5rem);
+  line-height: 1.1;
+}
+
+.section__title::before {
+  margin-bottom: 8px;
+  font-size: 0.68rem;
+}
+
+/* Subtle separation between sections */
+.section + .section {
+  margin-top: 0;
+}
+
+@media (max-width: 900px) {
+  .section {
+    grid-template-columns: 1fr;
+    padding-top: 32px;
+    row-gap: 14px;
+  }
+
+  .section__title {
+    margin-bottom: 0;
+  }
+}
+
+
+
+/* Shared page shell for routed lesson pages. */
+.lesson-page,
+.not-found {
+  max-width: 1320px;
+  margin: 0 auto;
+  border-radius: 18px;
+  background: var(--panel);
+  color: var(--navy);
+  overflow: hidden;
+}
+
+@media (max-width: 640px) {
+  .lesson-page,
+  .not-found {
+    border-radius: 12px;
+  }
+}
+
+.page {
+  padding: clamp(12px, 2.5vw, 32px);
+}
+
+.lesson-page > .sheet__bar,
+.not-found > .sheet__bar {
+  height: 10px;
+  background: var(--navy);
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 10px;
+  }
+
+  .lesson-page > .sheet__bar,
+  .not-found > .sheet__bar {
+    height: 7px;
+  }
+}

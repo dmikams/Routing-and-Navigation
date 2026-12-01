@@ -1,0 +1,27 @@
+<header class="hero">
+  <p class="hero__label">Hello, I'm</p>
+  <h1 class="hero__name">{{ fullName() }}</h1>
+  <p class="hero__subtitle">Web Developer in the Making</p>
+  <ul class="contact" aria-label="Contact details">
+    <li class="contact__item">
+      <span class="contact__label">Email</span>
+      <span class="contact__value"><a [href]="'mailto:' + email()">{{ email() }}</a></span>
+    </li>
+    <li class="contact__item">
+      <span class="contact__label">Phone</span>
+      <span class="contact__value">{{ phone() }}</span>
+    </li>
+  </ul>
+  <div class="badge" aria-hidden="true">
+    <svg class="badge__ring" viewBox="0 0 100 100">
+      <defs><path id="badge-path" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" /></defs>
+      <text><textPath href="#badge-path" textLength="236" lengthAdjust="spacingAndGlyphs">{{ fullName() }} • {{ fullName() }} •</textPath></text>
+    </svg>
+    <span class="badge__dot"></span>
+  </div>
+</header>
+
+<section class="section profile" id="profile">
+  <h2 class="section__title">Profile</h2>
+  <p class="profile__text">{{ profile() }}</p>
+</section>

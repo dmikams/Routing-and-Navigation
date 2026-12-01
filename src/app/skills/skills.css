@@ -1,0 +1,45 @@
+.skills__grid {
+  grid-column: 4 / 13;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 4px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: skill;
+}
+
+.skill {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 8px 0;
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  transition: color 0.3s ease, transform 0.35s var(--ease);
+}
+
+.skills__grid li { counter-increment: skill; }
+.skill::before {
+  content: counter(skill, decimal-leading-zero);
+  flex: none;
+  min-width: 1.8em;
+  color: var(--navy-soft);
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+
+.skills__grid li { min-width: 0; }
+.skill { width: 100%; border: 0; background: transparent; text-align: left; cursor: pointer; }
+.skill:hover { color: var(--blue-dark); transform: translateX(4px); }
+.skill:focus-visible { outline: 2px solid var(--blue); }
+@media (max-width: 640px) {
+  .skills__grid { grid-template-columns: 1fr; }
+  .skill { font-size: 1.35rem; }
+}

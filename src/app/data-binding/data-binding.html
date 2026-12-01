@@ -1,0 +1,48 @@
+<main class="page">
+  <div class="sheet lesson-page">
+    <div class="sheet__bar" aria-hidden="true"></div>
+    <div class="lesson-content">
+      <p class="eyebrow">ANGULAR 22 · ACTIVITY 4</p>
+      <h1>{{ pageTitle }}</h1>
+      <p class="lead">Explore how Angular connects the component class (TypeScript) to the template (HTML).</p>
+
+      <section class="demo">
+        <h2>1. Interpolation <code ngNonBindable>{{ }}</code></h2>
+        <p>This page is called <strong>{{ pageTitle }}</strong>.</p>
+        <p>I am learning {{ skills.length }} skills. The first one is {{ skills[0] }}.</p>
+        <p>Expressions work too: 2 + 3 = {{ 2 + 3 }}.</p>
+      </section>
+
+      <section class="demo">
+        <h2>2. Property binding <code>[property]</code></h2>
+        <p>Skill: <strong>{{ skillName }}</strong> · {{ skillLevel }}%</p>
+        <progress [value]="skillLevel" max="100"></progress>
+        <p class="hint">The progress bar's value and each button's disabled property are bound to skillLevel.</p>
+      </section>
+
+      <section class="demo">
+        <h2>3. Event binding <code>(event)</code></h2>
+        <div class="buttons">
+          <button type="button" (click)="decrease()" [disabled]="skillLevel === 0">− 10%</button>
+          <button type="button" (click)="increase()" [disabled]="skillLevel === 100">+ 10%</button>
+        </div>
+        <p class="hint">Clicking a button calls a method in the class, which changes skillLevel.</p>
+      </section>
+
+      <section class="demo">
+        <h2>4. Two-way binding <code>[(ngModel)]</code></h2>
+        <label for="visitorName">Your name</label>
+        <input id="visitorName" type="text" [(ngModel)]="visitorName" placeholder="Type your name" />
+
+        <label for="visitorMessage">Message</label>
+        <textarea id="visitorMessage" rows="3" [(ngModel)]="visitorMessage" placeholder="Leave a short message"></textarea>
+
+        <div class="preview">
+          <p class="preview-label">Live preview</p>
+          <p><strong>{{ visitorName || 'Your name' }}</strong> says:</p>
+          <p>{{ visitorMessage || 'Your message will appear here.' }}</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>

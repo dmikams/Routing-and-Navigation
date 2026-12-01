@@ -1,0 +1,30 @@
+<div class="page">
+  <main class="sheet">
+    <div class="sheet__bar" aria-hidden="true"></div>
+
+    <app-header
+      [fullName]="fullName"
+      [location]="location"
+      [email]="email"
+      [phone]="phone"
+      [profile]="profile"
+    />
+
+    <section class="section profile-card-section" aria-label="About me">
+      <div class="profile-card-section__content">
+        <app-profile-card />
+      </div>
+    </section>
+
+    <app-skills [skills]="skills" (skillSelected)="onSkillSelected($event)" />
+
+    <section class="section interact" id="interaction">
+      <h2 class="section__title">Angular Interaction</h2>
+      <div class="interact__output">
+        <p class="interact__message">{{ message }}</p>
+      </div>
+    </section>
+
+    <app-footer [fullName]="fullName" [proficiencies]="proficiencies" />
+  </main>
+</div>

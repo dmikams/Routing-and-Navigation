@@ -1,0 +1,9 @@
+<section class="section skills" id="skills">
+  <h2 class="section__title">Key Skills</h2>
+  <ul class="skills__grid">
+    @for (skill of skills(); track skill) {
+      <li><button type="button" class="skill" (click)="selectSkill(skill)">{{ skill }}</button></li>
+    }
+  </ul>
+</section>
+
